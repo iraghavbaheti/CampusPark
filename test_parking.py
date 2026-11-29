@@ -37,7 +37,18 @@ class TestParking(unittest.TestCase):
         self.car["members"] = "abc"
         result = parking.enter_vehicle(self.car)
         self.assertIn("valid number", result)
+    def test_invalid_phone(self):
+        self.car["phone"] = "12345"
+        result = parking.enter_vehicle(self.car)
+        self.assertIn("10-digit", result)
 
+    def test_unknown_vehicle_exit(self):
+        result = parking.exit_vehicle("XX1234")
+        self.assertIn("No active entry", result)
+
+    def test_plate_format(self):
+        result = parking.clean_plate("dl-01 ab1234")
+        self.assertEqual(result, "DL01AB1234")
     def tearDown(self):
         parking.FILE = self.old_file
         self.folder.cleanup()
