@@ -21,13 +21,16 @@ def save_records(records):
 
 
 def clean_plate(plate):
-    return plate.upper().replace(' ', '').replace('-', '')
+    plate = plate.upper()
+    plate = ''.join(plate.split())
+    plate = plate.replace('-', '')
+    return plate
 
 
 def get_history(plate):
-    return [r for r in load_records() if r['plate'] == clean_plate(plate)]
-
-
+    plate = clean_plate(plate)
+    records = load_records()
+    return [r for r in records if r['plate'] == plate]
 def available_slots(records, category):
     zone, count = ZONES[category]
     used = {r['slot'] for r in records if not r['exit']}
