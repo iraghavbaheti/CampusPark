@@ -46,7 +46,7 @@ class TestParking(unittest.TestCase):
         result = parking.exit_vehicle("XX1234")
         self.assertIn("No active entry", result)
 
-        def test_plate_format(self):
+    def test_plate_format(self):
         result = parking.clean_plate("dl-01 ab1234")
         self.assertEqual(result, "DL01AB1234")
 
