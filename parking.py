@@ -90,7 +90,11 @@ def exit_vehicle(plate):
     records = load_records()
     for r in records:
         if r['plate'] == clean_plate(plate) and not r['exit']:
-            now = datetime.now()
+                       now = datetime.now()
+            entry_time = datetime.fromisoformat(r['entry'])
+
+            if now < entry_time:
+                return 'Invalid parking duration. Check system time.'
             minutes = int((now - datetime.fromisoformat(r['entry'])).total_seconds() / 60)
             r['exit'] = now.isoformat(timespec='seconds')
             r['duration'] = str(minutes // 60) + ' hr ' + str(minutes % 60) + ' min'
