@@ -30,16 +30,21 @@ def get_history(plate):
 
 def available_slots(records, category):
     zone, count = ZONES[category]
-    used = [r['slot'] for r in records if not r['exit']]
+    used = {r['slot'] for r in records if not r['exit']}
     return [zone + str(i).zfill(2) for i in range(1, count + 1)
             if zone + str(i).zfill(2) not in used]
-
-
 def enter_vehicle(details):
     plate = clean_plate(details.get('plate', ''))
     category = details.get('category', '')
+
     if not plate or not plate.isalnum() or category not in ZONES:
         return 'Invalid vehicle number or category.'
+
+    if not any(c.isalpha() for c in plate):
+        return 'Vehicle number must contain letters.'
+
+    if not any(c.isdigit() for c in plate):
+        return 'Vehicle number must contain digits.'
     required = ['person_id', 'name', 'phone', 'destination']
     if category == 'Student':
         required += ['relation', 'permission']
