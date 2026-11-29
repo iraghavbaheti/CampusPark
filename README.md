@@ -38,10 +38,13 @@ Run only one version at a time. The application creates `records.json` when savi
 ## Demo screenshots
 All screenshots use fictional records.
 
-![Vehicle entry](screenshots/01-entry.png)
-![Vehicle exit](screenshots/02-exit.png)
-![Parking availability](screenshots/03-parking.png)
-![Vehicle history](screenshots/04-history.png)
+![Vehicle entry](01-entry.png)
+
+![Vehicle exit](02-exit.png)
+
+![Parking availability](03-parking.png)
+
+![Vehicle history](04-history.png)
 
 ## Team CampusPark
 - Raghav Baheti — Team Leader, Vision, Testing and Rectification
